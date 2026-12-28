@@ -85,15 +85,7 @@ class DefaultIdiomorphCallbacks {
       detail: { attributeName, mutationType }
     })
 
-    if (event.defaultPrevented) return false
-
-    // Removing [open] would hide a modal <dialog> but leave it in the top layer, blocking the page
-    if (target instanceof HTMLDialogElement && attributeName === "open" && mutationType === "remove") {
-      target.close()
-      return false
-    }
-
-    return true
+    return !event.defaultPrevented
   }
 
   beforeNodeRemoved = (node) => {
